@@ -528,7 +528,7 @@
       const sl = el("section", "slide" + (s.tipe === "hero" || s.tipe === "akhir" ? " hero" : ""));
       sl.setAttribute("aria-label", "Slide " + (i + 1));
       if (s.tipe === "hero") {
-        sl.innerHTML = '<span class="badge">🌿 🏀</span><h1 class="big">Selamat ulang tahun,<br>' + safe(NAMA) + '</h1><p class="msg">Geser pelan-pelan ya, ada beberapa hal kecil buat kamu.</p><p class="hint">geser ke samping › &nbsp;|&nbsp; bola basketnya boleh dilempar, atau ketuk ringnya buat nembak otomatis 🏀</p>';
+        sl.innerHTML = '<h1 class="big">Selamat ulang tahun,<br>' + safe(NAMA) + '</h1><p class="msg">Geser pelan-pelan ya, ada beberapa hal kecil buat kamu.</p>';
       } else if (s.tipe === "voice") {
         sl.appendChild(el("p", "big", "Dengerin ini ya"));
         const box = el("div", "audio-box");
