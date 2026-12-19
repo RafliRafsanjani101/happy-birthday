@@ -1,156 +1,675 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selamat Ulang Tahun</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#F7F5F0; --card:#FFFFFF; --sage:#A9BFA8; --ink:#4F6F5B; --ink-soft:#6f8a78;
-  --butter:#F2D98D; --brick:#D98B5F; --pink:#E8B4B8; --shadow:rgba(79,111,91,.18);
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#1E2A23; --card:#2A3A30; --sage:#5E7A65; --ink:#E9EFE4; --ink-soft:#B7C7B8;
-    --butter:#F2D98D; --brick:#E39A70; --pink:#E8B4B8; --shadow:rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#1E2A23; --card:#2A3A30; --sage:#5E7A65; --ink:#E9EFE4; --ink-soft:#B7C7B8;
-  --butter:#F2D98D; --brick:#E39A70; --pink:#E8B4B8; --shadow:rgba(0,0,0,.35);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*{box-sizing:border-box}
-body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Quicksand",system-ui,sans-serif;font-weight:500;overflow:hidden}
-.app{position:relative;height:100%;display:flex;flex-direction:column}
-.hill{position:fixed;left:-10%;right:-10%;bottom:0;height:34%;background:var(--sage);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.35;pointer-events:none}
-.hill.b{height:22%;left:-30%;right:30%;background:var(--ink);opacity:.12}
-.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;z-index:1}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 24px 8px;text-align:center}
-.photo{width:min(72vw,300px);aspect-ratio:4/5;max-height:46vh;background:var(--card);padding:10px 10px 34px;border-radius:6px;box-shadow:0 10px 24px var(--shadow);transform:rotate(var(--tilt,-2deg));position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
-.photo .empty{width:100%;height:100%;border:2px dashed var(--sage);border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:.85rem;color:var(--ink-soft)}
-.photo::after{content:"";position:absolute;top:-12px;left:50%;width:64px;height:22px;transform:translateX(-50%) rotate(3deg);background:var(--butter);opacity:.85;border-radius:2px}
-.photos{position:relative;width:min(72vw,300px)}
-.photos .main{position:relative;z-index:2;width:100%}
-.photos .mini{position:absolute;z-index:1;width:40%;aspect-ratio:1/1;max-height:none;padding:5px 5px 18px;border-radius:4px;transform:rotate(var(--r));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
-.photos .mini::after{display:none}
-.photos .mini .empty{font-size:.7rem;padding:4px}
-.photos .m1{left:-16%;top:8%;--r:-10deg;--hx:55%}
-.photos .m2{right:-16%;top:-7%;--r:9deg;--hx:-55%}
-.photos .m3{right:-14%;bottom:6%;--r:-7deg;--hx:-55%}
-.slide.hide .mini{transform:translateX(var(--hx)) rotate(0deg) scale(.7);opacity:0}
-@media (prefers-reduced-motion:reduce){.photos .mini{transition:none}}
-.msg{max-width:30ch;font-size:1.08rem;line-height:1.6;margin:0}
-h1,.big{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;font-size:2.7rem;line-height:1.05;margin:0}
-.hint{font-size:.9rem;color:var(--ink-soft)}
-.hero{gap:14px}
-.hero .big{font-size:3.4rem}
-.badge{display:inline-block;background:var(--butter);color:#4F6F5B;padding:6px 16px;border-radius:999px;font-weight:600;font-size:.95rem}
-.audio-box{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 8px 20px var(--shadow);width:min(86vw,320px)}
-audio{width:100%}
-.btn{font:inherit;font-weight:600;background:var(--butter);color:#4F6F5B;border:0;padding:12px 22px;border-radius:999px;cursor:pointer}
-.btn:focus-visible,.nav:focus-visible,.dot:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
-.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 18px}
-.nav{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:0 4px 10px var(--shadow)}
-.nav[disabled]{opacity:.35;cursor:default}
-.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:60vw}
-.dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--sage);opacity:.55;cursor:pointer}
-.dot.on{background:var(--brick);opacity:1;transform:scale(1.3)}
-@media (prefers-reduced-motion:no-preference){.hero .big{animation:pop .9s ease-out both}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Selamat Ulang Tahun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --card: #FFFFFF;
+      --sage: #A9BFA8;
+      --ink: #4F6F5B;
+      --ink-soft: #6f8a78;
+      --butter: #F2D98D;
+      --brick: #D98B5F;
+      --pink: #E8B4B8;
+      --shadow: rgba(79, 111, 91, .18);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1E2A23;
+        --card: #2A3A30;
+        --sage: #5E7A65;
+        --ink: #E9EFE4;
+        --ink-soft: #B7C7B8;
+        --butter: #F2D98D;
+        --brick: #E39A70;
+        --pink: #E8B4B8;
+        --shadow: rgba(0, 0, 0, .35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #1E2A23;
+      --card: #2A3A30;
+      --sage: #5E7A65;
+      --ink: #E9EFE4;
+      --ink-soft: #B7C7B8;
+      --butter: #F2D98D;
+      --brick: #E39A70;
+      --pink: #E8B4B8;
+      --shadow: rgba(0, 0, 0, .35);
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      height: 100%
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Quicksand", system-ui, sans-serif;
+      font-weight: 500;
+      overflow: hidden
+    }
+
+    .app {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column
+    }
+
+    .hill {
+      position: fixed;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: 34%;
+      background: var(--sage);
+      border-radius: 50% 50% 0 0/100% 100% 0 0;
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .hill.b {
+      height: 22%;
+      left: -30%;
+      right: 30%;
+      background: var(--ink);
+      opacity: .12
+    }
+
+    .track {
+      flex: 1;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      position: relative;
+      z-index: 1
+    }
+
+    .track::-webkit-scrollbar {
+      display: none
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 28px 24px 8px;
+      text-align: center
+    }
+
+    .photo {
+      width: min(72vw, 300px);
+      aspect-ratio: 4/5;
+      max-height: 46vh;
+      background: var(--card);
+      padding: 10px 10px 34px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px var(--shadow);
+      transform: rotate(var(--tilt, -2deg));
+      position: relative
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block
+    }
+
+    .photo .empty {
+      width: 100%;
+      height: 100%;
+      border: 2px dashed var(--sage);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: .85rem;
+      color: var(--ink-soft)
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 64px;
+      height: 22px;
+      transform: translateX(-50%) rotate(3deg);
+      background: var(--butter);
+      opacity: .85;
+      border-radius: 2px
+    }
+
+    .photos {
+      position: relative;
+      width: min(72vw, 300px)
+    }
+
+    .photos .main {
+      position: relative;
+      z-index: 2;
+      width: 100%
+    }
+
+    .photos .mini {
+      position: absolute;
+      z-index: 1;
+      width: 40%;
+      aspect-ratio: 1/1;
+      max-height: none;
+      padding: 5px 5px 18px;
+      border-radius: 4px;
+      transform: rotate(var(--r));
+      transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s ease
+    }
+
+    .photos .mini::after {
+      display: none
+    }
+
+    .photos .mini .empty {
+      font-size: .7rem;
+      padding: 4px
+    }
+
+    .photos .m1 {
+      left: -16%;
+      top: 8%;
+      --r: -10deg;
+      --hx: 55%
+    }
+
+    .photos .m2 {
+      right: -16%;
+      top: -7%;
+      --r: 9deg;
+      --hx: -55%
+    }
+
+    .photos .m3 {
+      right: -14%;
+      bottom: 6%;
+      --r: -7deg;
+      --hx: -55%
+    }
+
+    .slide.hide .mini {
+      transform: translateX(var(--hx)) rotate(0deg) scale(.7);
+      opacity: 0
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .photos .mini {
+        transition: none
+      }
+    }
+
+    .msg {
+      max-width: 30ch;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin: 0
+    }
+
+    h1,
+    .big {
+      font-family: "Caveat", "Comic Sans MS", cursive;
+      font-weight: 700;
+      font-size: 2.7rem;
+      line-height: 1.05;
+      margin: 0
+    }
+
+    .hint {
+      font-size: .9rem;
+      color: var(--ink-soft)
+    }
+
+    .hero {
+      gap: 14px
+    }
+
+    .hero .big {
+      font-size: 3.4rem
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--butter);
+      color: #4F6F5B;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .95rem
+    }
+
+    .audio-box {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 20px var(--shadow);
+      width: min(86vw, 320px)
+    }
+
+    audio {
+      width: 100%
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      background: var(--butter);
+      color: #4F6F5B;
+      border: 0;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer
+    }
+
+    .btn:focus-visible,
+    .nav:focus-visible,
+    .dot:focus-visible {
+      outline: 3px solid var(--brick);
+      outline-offset: 3px
+    }
+
+    .bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 16px 18px
+    }
+
+    .nav {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px var(--shadow)
+    }
+
+    .nav[disabled] {
+      opacity: .35;
+      cursor: default
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 60vw
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: var(--sage);
+      opacity: .55;
+      cursor: pointer
+    }
+
+    .dot.on {
+      background: var(--brick);
+      opacity: 1;
+      transform: scale(1.3)
+    }
+
+    .leaves {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .leaf {
+      position: absolute;
+      top: -30px;
+      width: 12px;
+      height: 18px;
+      border-radius: 0 100% 0 100%;
+      opacity: .75;
+      animation: fall var(--d) linear var(--dl) infinite
+    }
+
+    .leaf.burst {
+      position: fixed;
+      animation: none;
+      z-index: 6;
+      top: 0;
+      left: 0;
+      opacity: 1
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0)
+      }
+
+      50% {
+        transform: translate3d(var(--sw), 55vh, 0) rotate(200deg)
+      }
+
+      100% {
+        transform: translate3d(calc(var(--sw) * -.4), 112vh, 0) rotate(420deg)
+      }
+    }
+
+    .ball {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+      z-index: 5;
+      border: 2px solid #7a4326;
+      box-shadow: 0 6px 10px var(--shadow);
+      background: linear-gradient(#7a4326, #7a4326) center/100% 2px no-repeat, linear-gradient(#7a4326, #7a4326) center/2px 100% no-repeat, radial-gradient(circle at 35% 30%, #F0A878, #D98B5F 60%, #B86C42)
+    }
+
+    .ball:active {
+      cursor: grabbing
+    }
+
+    .rim {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 6px;
+      background: var(--brick);
+      border-radius: 3px;
+      z-index: 4;
+      cursor: pointer
+    }
+
+    .rim::before {
+      content: "";
+      position: absolute;
+      inset: -34px -8px -8px -8px
+    }
+
+    .rim:focus-visible {
+      outline: 3px solid var(--butter);
+      outline-offset: 6px
+    }
+
+    .rim::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      top: 6px;
+      width: 80%;
+      height: 28px;
+      background: repeating-linear-gradient(90deg, var(--ink-soft) 0 1px, transparent 1px 7px);
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+      opacity: .8
+    }
+
+    .bboard {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 70px;
+      background: var(--card);
+      border: 2px solid var(--ink-soft);
+      border-radius: 3px;
+      z-index: 4;
+      pointer-events: none
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .leaves {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion:no-preference) {
+      .hero .big {
+        animation: pop .9s ease-out both
+      }
+
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(10px)
+        }
+
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-  <div class="hill"></div><div class="hill b"></div>
-  <main class="track" id="track" aria-label="Ucapan ulang tahun"></main>
-  <nav class="bar">
-    <button class="nav" id="prev" aria-label="Sebelumnya">‹</button>
-    <div class="dots" id="dots"></div>
-    <button class="nav" id="next" aria-label="Berikutnya">›</button>
-  </nav>
-</div>
-<script>
-/* ====== EDIT BAGIAN INI SAJA ====== */
-const NAMA = "[Nama]";            // ganti dengan nama / panggilannya
-const AUDIO = "";                 // isi dengan data audio voice note (kosong = slide voice note menampilkan catatan saja)
-const SLIDES = [
-  // photo: satu foto. photos:[utama, kecil, kecil, kecil] = satu foto besar, 1 sampai 3 foto kecil keluar dari belakangnya (kosong = placeholder)
-  {tipe:"hero"},
-  {pesan:"Hal yang paling aku kagumi dari kamu: [tulis sifat dia yang kamu suka]. Itu bikin orang di sekitarmu ngerasa tenang.", photo:""},
-  {pesan:"Tawamu itu [ceritain tawanya / kebiasaan lucunya]. Setiap kali lihat itu, hariku langsung terasa lebih ringan.", photos:["","","",""]},
-  {pesan:"Momen favoritku bareng kamu: [ceritain satu kejadian]. Aku masih inget sampai sekarang.", photos:["","",""]},
-  {pesan:"Dari kamu aku belajar [hal yang kamu pelajari dari dia]. Makasih ya, tanpa kamu sadari kamu ngajarin banyak hal.", photo:""},
-  {tipe:"voice", pesan:"Dengerin ini ya. Bentar aja, kok."},
-  {pesan:"Semoga kamu selalu sehat, bahagia, dan semua yang kamu mimpiin satu per satu kejadian. Semoga hari-harimu banyak yang adem, kayak lagi di tengah alam.", photo:""},
-  {pesan:"Makasih udah jadi bagian dari hari-hariku. Itu hal yang paling aku syukuri.", photo:""},
-  {tipe:"akhir"}
-];
-/* ================================== */
+  <div class="app">
+    <div class="hill"></div>
+    <div class="hill b"></div>
+    <main class="track" id="track" aria-label="Ucapan ulang tahun"></main>
+    <nav class="bar">
+      <button class="nav" id="prev" aria-label="Sebelumnya">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav" id="next" aria-label="Berikutnya">›</button>
+    </nav>
+  </div>
+  <script>
+    /* ====== EDIT BAGIAN INI SAJA ====== */
+    const NAMA = "[Nama]";            // ganti dengan nama / panggilannya
+    const AUDIO = "";                 // isi dengan data audio voice note (kosong = slide voice note menampilkan catatan saja)
+    const SLIDES = [
+      // photo: satu foto. photos:[utama, kecil, kecil, kecil] = satu foto besar, 1 sampai 3 foto kecil keluar dari belakangnya (kosong = placeholder)
+      { tipe: "hero" },
+      { pesan: "Hal yang paling aku kagumi dari kamu: [tulis sifat dia yang kamu suka]. Itu bikin orang di sekitarmu ngerasa tenang.", photo: "" },
+      { pesan: "Tawamu itu [ceritain tawanya / kebiasaan lucunya]. Setiap kali lihat itu, hariku langsung terasa lebih ringan.", photos: ["", "", "", ""] },
+      { pesan: "Momen favoritku bareng kamu: [ceritain satu kejadian]. Aku masih inget sampai sekarang.", photos: ["", "", ""] },
+      { pesan: "Dari kamu aku belajar [hal yang kamu pelajari dari dia]. Makasih ya, tanpa kamu sadari kamu ngajarin banyak hal.", photo: "" },
+      { tipe: "voice", pesan: "Dengerin ini ya. Bentar aja, kok." },
+      { pesan: "Semoga kamu selalu sehat, bahagia, dan semua yang kamu mimpiin satu per satu kejadian. Semoga hari-harimu banyak yang adem, kayak lagi di tengah alam.", photo: "" },
+      { pesan: "Makasih udah jadi bagian dari hari-hariku. Itu hal yang paling aku syukuri.", photo: "" },
+      { tipe: "akhir" }
+    ];
+    /* ================================== */
 
-const track=document.getElementById("track"),dotsEl=document.getElementById("dots");
-const prev=document.getElementById("prev"),next=document.getElementById("next");
-const tilts=["-2deg","2deg","-1.5deg","1.5deg"];
-let tiltIdx=0;
+    const track = document.getElementById("track"), dotsEl = document.getElementById("dots");
+    const prev = document.getElementById("prev"), next = document.getElementById("next");
+    const tilts = ["-2deg", "2deg", "-1.5deg", "1.5deg"];
+    let tiltIdx = 0;
 
-function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
-function safe(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+    function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e }
+    function safe(s) { return String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) }
 
-SLIDES.forEach((s,i)=>{
-  const sl=el("section","slide"+(s.tipe==="hero"||s.tipe==="akhir"?" hero":""));
-  sl.setAttribute("aria-label","Slide "+(i+1));
-  if(s.tipe==="hero"){
-    sl.innerHTML='<span class="badge">🌿 🏀</span><h1 class="big">Selamat ulang tahun,<br>'+safe(NAMA)+'</h1><p class="msg">Geser pelan-pelan ya, ada beberapa hal kecil buat kamu.</p><p class="hint">geser ke samping ›</p>';
-  }else if(s.tipe==="voice"){
-    sl.appendChild(el("p","big","Dengerin ini ya"));
-    const box=el("div","audio-box");
-    if(AUDIO){const a=document.createElement("audio");a.controls=true;a.src=AUDIO;box.appendChild(a)}
-    else box.innerHTML='<span class="hint">Voice note belum dipasang. Isi AUDIO di bagian atas kode, atau hapus slide ini.</span>';
-    sl.appendChild(box);
-    sl.appendChild(el("p","msg",safe(s.pesan)));
-  }else if(s.tipe==="akhir"){
-    sl.innerHTML='<h1 class="big">Itu aja.</h1><p class="msg">Sisanya ada di notebook dan kotak kecil buat kamu. Selamat ulang tahun, '+safe(NAMA)+'.</p><button class="btn" id="again">Lihat dari awal</button>';
-  }else{
-    const list=(s.photos||[s.photo||""]).slice(0,4);
-    const wrap=el("div","photos");
-    list.forEach((src,k)=>{
-      const p=el("div","photo "+(k===0?"main":"mini m"+k));
-      if(k===0)p.style.setProperty("--tilt",tilts[tiltIdx++%tilts.length]);
-      if(src){const im=new Image();im.src=src;im.alt="";p.appendChild(im)}
-      else p.appendChild(el("div","empty",k===0?"Taruh foto utama di sini":"Foto kecil"));
-      wrap.appendChild(p);
+    SLIDES.forEach((s, i) => {
+      const sl = el("section", "slide" + (s.tipe === "hero" || s.tipe === "akhir" ? " hero" : ""));
+      sl.setAttribute("aria-label", "Slide " + (i + 1));
+      if (s.tipe === "hero") {
+        sl.innerHTML = '<span class="badge">🌿 🏀</span><h1 class="big">Selamat ulang tahun,<br>' + safe(NAMA) + '</h1><p class="msg">Geser pelan-pelan ya, ada beberapa hal kecil buat kamu.</p><p class="hint">geser ke samping › &nbsp;|&nbsp; bola basketnya boleh dilempar, atau ketuk ringnya buat nembak otomatis 🏀</p>';
+      } else if (s.tipe === "voice") {
+        sl.appendChild(el("p", "big", "Dengerin ini ya"));
+        const box = el("div", "audio-box");
+        if (AUDIO) { const a = document.createElement("audio"); a.controls = true; a.src = AUDIO; box.appendChild(a) }
+        else box.innerHTML = '<span class="hint">Voice note belum dipasang. Isi AUDIO di bagian atas kode, atau hapus slide ini.</span>';
+        sl.appendChild(box);
+        sl.appendChild(el("p", "msg", safe(s.pesan)));
+      } else if (s.tipe === "akhir") {
+        sl.innerHTML = '<h1 class="big">Itu aja.</h1><p class="msg">Sisanya ada di notebook dan kotak kecil buat kamu. Selamat ulang tahun, ' + safe(NAMA) + '.</p><button class="btn" id="again">Lihat dari awal</button>';
+      } else {
+        const list = (s.photos || [s.photo || ""]).slice(0, 4);
+        const wrap = el("div", "photos");
+        list.forEach((src, k) => {
+          const p = el("div", "photo " + (k === 0 ? "main" : "mini m" + k));
+          if (k === 0) p.style.setProperty("--tilt", tilts[tiltIdx++ % tilts.length]);
+          if (src) { const im = new Image(); im.src = src; im.alt = ""; p.appendChild(im) }
+          else p.appendChild(el("div", "empty", k === 0 ? "Taruh foto utama di sini" : "Foto kecil"));
+          wrap.appendChild(p);
+        });
+        sl.appendChild(wrap);
+        sl.appendChild(el("p", "msg", safe(s.pesan)));
+      }
+      track.appendChild(sl);
+      const d = el("button", "dot"); d.setAttribute("aria-label", "Ke slide " + (i + 1));
+      d.onclick = () => go(i); dotsEl.appendChild(d);
     });
-    sl.appendChild(wrap);
-    sl.appendChild(el("p","msg",safe(s.pesan)));
-  }
-  track.appendChild(sl);
-  const d=el("button","dot");d.setAttribute("aria-label","Ke slide "+(i+1));
-  d.onclick=()=>go(i);dotsEl.appendChild(d);
-});
 
-let cur=0;
-function go(i){cur=Math.max(0,Math.min(SLIDES.length-1,i));track.scrollTo({left:cur*track.clientWidth,behavior:"smooth"})}
-function sync(){
-  cur=Math.round(track.scrollLeft/track.clientWidth);
-  [...dotsEl.children].forEach((d,i)=>d.classList.toggle("on",i===cur));
-  prev.disabled=cur===0;next.disabled=cur===SLIDES.length-1;
-}
-track.addEventListener("scroll",()=>{clearTimeout(track._t);track._t=setTimeout(sync,60)});
-prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
-const again=document.getElementById("again");if(again)again.onclick=()=>go(0);
-window.addEventListener("resize",()=>go(cur));
-const slidesEl=[...document.querySelectorAll(".slide")];
-slidesEl.forEach(s=>s.classList.add("hide"));
-if("IntersectionObserver" in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("hide",!e.isIntersecting)),{root:track,threshold:.6});
-  slidesEl.forEach(s=>io.observe(s));
-}else slidesEl.forEach(s=>s.classList.remove("hide"));
-sync();
-</script>
+    let cur = 0;
+    function go(i) { cur = Math.max(0, Math.min(SLIDES.length - 1, i)); track.scrollTo({ left: cur * track.clientWidth, behavior: "smooth" }) }
+    function sync() {
+      cur = Math.round(track.scrollLeft / track.clientWidth);
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle("on", i === cur));
+      prev.disabled = cur === 0; next.disabled = cur === SLIDES.length - 1;
+    }
+    track.addEventListener("scroll", () => { clearTimeout(track._t); track._t = setTimeout(sync, 60) });
+    prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+    document.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1) });
+    const again = document.getElementById("again"); if (again) again.onclick = () => go(0);
+    window.addEventListener("resize", () => go(cur));
+
+    /* ===== interaktif: daun jatuh, ketuk untuk daun, basket ===== */
+    const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const LC = ["var(--sage)", "var(--butter)", "var(--brick)", "var(--pink)"];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    (function () {
+      const box = el("div", "leaves"); box.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 14; i++) {
+        const l = el("span", "leaf");
+        l.style.left = rnd(0, 96) + "%"; l.style.background = LC[i % 4];
+        l.style.setProperty("--d", rnd(9, 16) + "s"); l.style.setProperty("--dl", "-" + rnd(0, 14) + "s");
+        l.style.setProperty("--sw", (Math.random() < .5 ? -1 : 1) * rnd(30, 90) + "px");
+        l.style.scale = rnd(.7, 1.3); box.appendChild(l);
+      }
+      document.querySelector(".app").insertBefore(box, track);
+    })();
+    function burst(x, y, n) {
+      if (RM) return;
+      for (let i = 0; i < n; i++) {
+        const l = el("span", "leaf burst"); l.style.background = LC[i % 4];
+        l.style.left = x + "px"; l.style.top = y + "px"; document.body.appendChild(l);
+        const a = rnd(0, Math.PI * 2), d = rnd(40, 130);
+        l.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: "translate(" + Math.cos(a) * d + "px," + (Math.sin(a) * d + 60) + "px) rotate(" + rnd(-300, 300) + "deg)", opacity: 0 }], { duration: rnd(800, 1500), easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => l.remove();
+      }
+    }
+    track.addEventListener("click", e => {
+      if (e.target.closest("button,audio,.ball")) return;
+      burst(e.clientX, e.clientY, 8);
+      const ph = e.target.closest(".photos");
+      if (ph) { const s = ph.closest(".slide"); s.classList.add("hide"); setTimeout(() => s.classList.remove("hide"), 250) }
+    });
+
+    (function () {
+      const ball = el("div", "ball"); ball.setAttribute("role", "img"); ball.setAttribute("aria-label", "Bola basket, bisa diseret dan dilempar");
+      document.body.appendChild(ball);
+      const R = 22, G = 1600, bar = document.querySelector(".bar");
+      const HP = [0, 1].map(() => { const rim = el("div", "rim"), bd = el("div", "bboard"); rim.setAttribute("role", "button"); rim.setAttribute("tabindex", "0"); rim.setAttribute("aria-label", "Tembak bola ke ring ini"); bd.setAttribute("aria-hidden", "true"); document.body.appendChild(bd); document.body.appendChild(rim); return { rim, bd, cx: 0, ex: 0, cd: 0 } });
+      let ry = 0;
+      let W, H, floor, x, y, vx = 0, vy = 0, st = "rest", trail = [], lt = 0;
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      function draw() { ball.style.transform = "translate(" + (x - R) + "px," + (y - R) + "px) rotate(" + x * 1.6 + "deg)" }
+      function bounds() {
+        W = innerWidth; H = innerHeight; floor = bar.getBoundingClientRect().top + 8; ry = H * .38;
+        HP.forEach((h, i) => {
+          const left = i === 0;
+          h.bd.style.left = (left ? 0 : W - 8) + "px"; h.bd.style.top = (ry - 60) + "px";
+          h.rim.style.left = (left ? 8 : W - 64) + "px"; h.rim.style.top = ry + "px";
+          h.cx = left ? 36 : W - 36; h.ex = left ? 64 : W - 64;
+        });
+      }
+      bounds(); x = W * .16; y = floor - R; draw();
+      window.addEventListener("resize", () => { bounds(); x = clamp(x, R, W - R); if (st === "rest") y = floor - R; draw() });
+      ball.addEventListener("pointerdown", e => { st = "drag"; ball.setPointerCapture(e.pointerId); trail = []; e.preventDefault() });
+      ball.addEventListener("pointermove", e => {
+        if (st !== "drag") return;
+        x = clamp(e.clientX, R, W - R); y = clamp(e.clientY, R, H - R);
+        trail.push({ x, y, t: performance.now() }); if (trail.length > 6) trail.shift(); draw();
+      });
+      function release() {
+        if (st !== "drag") return;
+        const b = trail[trail.length - 1], a = b && (trail.find(p => b.t - p.t < 110) || trail[0]);
+        if (b && a && b !== a) { const dt = Math.max((b.t - a.t) / 1000, .016); vx = (b.x - a.x) / dt; vy = (b.y - a.y) / dt; const sp = Math.hypot(vx, vy); if (sp > 2200) { vx *= 2200 / sp; vy *= 2200 / sp } } else { vx = 0; vy = 0 }
+        st = "fly"; lt = performance.now(); requestAnimationFrame(loop);
+      }
+      ball.addEventListener("pointerup", release); ball.addEventListener("pointercancel", release);
+      function shoot(h) {
+        if (st === "drag") return;
+        const T = .9 + Math.abs(h.cx - x) / 1500, er = (Math.random() - .5) * .04;
+        vx = (h.cx - x) / T * (1 + er); vy = (ry - y - .5 * G * T * T) / T;
+        const was = st; st = "fly"; lt = performance.now(); if (was !== "fly") requestAnimationFrame(loop);
+      }
+      HP.forEach(h => {
+        h.rim.addEventListener("click", () => shoot(h));
+        h.rim.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shoot(h) } });
+      });
+      function loop(ts) {
+        if (st !== "fly") return;
+        const dt = Math.min((ts - lt) / 1000, .03); lt = ts;
+        const py = y; vy += G * dt; x += vx * dt; y += vy * dt;
+        if (x < R) { x = R; vx *= -.72 } if (x > W - R) { x = W - R; vx *= -.72 } if (y < R) { y = R; vy *= -.6 }
+        HP.forEach(h => {
+          if (vy > 0 && y < ry && y > ry - 90 && Math.abs(x - h.cx) < 70) vx += (h.cx - x) * 7 * dt;
+          const dx = x - h.ex, dy = y - ry, d = Math.hypot(dx, dy);
+          if (d < R + 3 && d > 0) { const nx = dx / d, ny = dy / d, dot = vx * nx + vy * ny; if (dot < 0) { vx -= 1.6 * dot * nx; vy -= 1.6 * dot * ny } x = h.ex + nx * (R + 3); y = ry + ny * (R + 3) }
+          if (py < ry && y >= ry && vy > 0 && Math.abs(x - h.cx) < 22 && performance.now() - h.cd > 700) { h.cd = performance.now(); burst(h.cx, ry, 12) }
+        });
+        if (y > floor - R) {
+          y = floor - R; vy *= -.62; vx *= 1 - Math.min(1, 3 * dt);
+          if (Math.abs(vy) < 70) { vy = 0; if (Math.abs(vx) < 15) { vx = 0; st = "rest" } }
+        }
+        draw();
+        if (st === "fly") requestAnimationFrame(loop);
+      }
+    })();
+    const slidesEl = [...document.querySelectorAll(".slide")];
+    slidesEl.forEach(s => s.classList.add("hide"));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("hide", !e.isIntersecting)), { root: track, threshold: .6 });
+      slidesEl.forEach(s => io.observe(s));
+    } else slidesEl.forEach(s => s.classList.remove("hide"));
+    sync();
+  </script>
 </body>
+
 </html>
